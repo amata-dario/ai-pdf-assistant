@@ -1,4 +1,4 @@
-# Datasheet Assistant
+# AI PDF Assistant
 
 A small command-line tool that answers questions about technical PDF documents
 (e.g. microcontroller or sensor datasheets) and returns **structured JSON** that
@@ -14,14 +14,14 @@ the document and then asks the model to answer using **only** those passages.
 ## How it works
 
 ```
- INDEXING (once)                          QUERYING (every question)
+  INDEXING (once)                          QUERYING (every question)
 
  PDF                                      question
   -> text, page by page                    -> ChromaDB similarity search
-  -> overlapping chunks (\\\~1000 chars)      -> top-k most relevant chunks
+  -> overlapping chunks (~1000 chars)      -> top-k most relevant chunks
   -> embeddings (local model)              -> prompt = rules + chunks + question
   -> stored in ChromaDB                    -> Gemini API (JSON schema enforced)
-                                           -> JSON {answer, found\\\_in\\\_document, sources}
+                                           -> JSON {answer, found_in_document, sources}
 ```
 
 1. **Chunking** (`chunking.py`): every page is split into overlapping chunks.
@@ -40,7 +40,7 @@ Python 3.12 · ChromaDB · pypdf · Google Gen AI SDK (Gemini API) · Pydantic �
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/ai-pdf-assistant.git
+git clone https://github.com/amata-dario/ai-pdf-assistant.git
 cd ai-pdf-assistant
 
 python -m venv .venv
@@ -117,19 +117,6 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-## Docker (optional)
-
-```bash
-docker build -t datasheet-assistant .
-
-# index the PDFs in ./docs (the named volume caches the embedding model)
-docker run --rm -v "$(pwd)/docs:/app/docs" -v "$(pwd)/chroma\\\_db:/app/chroma\\\_db" \\\\
-  -v chroma\\\_cache:/root/.cache/chroma datasheet-assistant ingest.py
-
-# ask a question
-docker run --rm --env-file .env -v "$(pwd)/chroma\\\_db:/app/chroma\\\_db" \\\\
-  -v chroma\\\_cache:/root/.cache/chroma datasheet-assistant ask.py "What is the supply voltage range?"
-```
 
 ## Disclaimer
 
