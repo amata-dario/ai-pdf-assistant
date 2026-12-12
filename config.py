@@ -13,6 +13,6 @@ COLLECTION_NAME = "datasheets"        # nome della "tabella" dentro ChromaDB
 
 CHUNK_SIZE = 1000     # lunghezza massima (in caratteri) di ogni blocco di testo
 CHUNK_OVERLAP = 200   # caratteri ripetuti tra un blocco e il successivo
-TOP_K = 4             # quanti blocchi di testo recuperare per ogni domanda
+TOP_K = 8             # quanti blocchi di testo recuperare per ogni domanda
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
